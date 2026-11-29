@@ -61,7 +61,7 @@ function sortValue(student, key) {
 
 export default function ClassStudents() {
     const { class: studentClass, subject } = useParams();
-    const { currentTerm } = useAcademic();
+    const { currentTerm, loading: academicLoading } = useAcademic();
     
     const [students, setStudents] = useState([]);
     const [policy, setPolicy] = useState(null);
@@ -73,6 +73,9 @@ export default function ClassStudents() {
     const requestRef = useRef(0);
 
     const fetchData = useCallback(async () => {
+        // The assessment-entries endpoint requires a term. Wait for the academic
+        // context instead of sending an empty termId and getting a 400.
+        if (!termId) return;
         const request = ++requestRef.current;
         setLoading(true);
         setError(null);
@@ -110,8 +113,15 @@ export default function ClassStudents() {
     }, [studentClass, subject, termId]);
 
     useEffect(() => {
+        if (academicLoading) return;
+        if (!termId) {
+            setLoading(false);
+            setError('No current academic term is set for this school. Ask your admin to set the current term.');
+            return;
+        }
+        setError(null);
         fetchData();
-    }, [fetchData]);
+    }, [fetchData, academicLoading, termId]);
 
     // Rank the roster by current total, then mark the leading student(s) the
     // same way the admin broadsheet does.
