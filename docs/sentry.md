@@ -43,11 +43,26 @@ Create an Organization Token in Sentry with `Project: Read & Write` and
 `Release: Admin`, then set `SENTRY_AUTH_TOKEN` in the build environment. Never
 commit it and never prefix it with `VITE_`.
 
-## Verify
+## Verify on staging
 
-A temporary query-param trigger was used during setup and removed. To test
-again, add a temporary error (for example a button that throws), run the app,
-then check:
+The verification trigger is env-gated. For a staging build:
+
+```bash
+VITE_SENTRY_ENVIRONMENT=staging
+VITE_SENTRY_TEST_ERRORS=true
+```
+
+Rebuild/deploy, then load:
+
+```text
+https://<staging-frontend>/?sentry-test-error=1
+```
+
+The event appears with `environment: staging`. Unset `VITE_SENTRY_TEST_ERRORS`
+and rebuild when done. The trigger is inactive when
+`VITE_SENTRY_ENVIRONMENT=production`.
+
+Check it with:
 
 ```bash
 sentry issue list educonnect-m9/educonnect-frontend --query "Sentry test error" --period 1h
