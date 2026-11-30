@@ -3,6 +3,7 @@ import axios from 'axios';
 import { API_BASE_URL } from '../utils/apiConfig';
 import { setAuthBridge, REQUEST_TIMEOUT_MS } from '../utils/authBridge';
 import { clearAllFormDrafts } from '../components/patterns/formHelpers.js';
+import { clearTeacherDashboardCache } from '../pages/auth/authAPIs.js';
 
 const AuthContext = createContext();
 
@@ -161,6 +162,7 @@ export const AuthProvider = ({ children }) => {
     const clearAuthState = () => {
         // Unsent form drafts hold pupils' and parents' details; never leave them behind on a shared computer.
         clearAllFormDrafts();
+        clearTeacherDashboardCache();
         setAccessToken(null);
         setUser(null);
         setTokenExpiry(null);
@@ -218,6 +220,8 @@ export const AuthProvider = ({ children }) => {
         const token = loginData.data.tokens.accessToken;
         const expiry = getTokenExpiry(token);
 
+        // A different account must not inherit the previous teacher's cached dashboard.
+        clearTeacherDashboardCache();
         lastActivityRef.current = Date.now();
         lastHeartbeatRef.current = Date.now();
         setAccessToken(token);

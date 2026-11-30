@@ -137,13 +137,45 @@ export async function getParentDashboard() {
     }
 }
 
-export async function getTeacherDashboard() {
-    try {
-        const { data } = await apiClient.get('/api/teacher/dashboard');
-        return data;
-    } catch (error) {
-        throw error?.response?.data || error;
+// The teacher home and AcademicContext both need this payload on first render.
+// Keep one in-flight request and a short cache so they share it instead of
+// paying the same slow endpoint twice.
+let teacherDashboardCache = null;
+let teacherDashboardInFlight = null;
+let teacherDashboardGeneration = 0;
+const TEACHER_DASHBOARD_TTL_MS = 60_000;
+
+// Sign-out or a different sign-in must never serve the previous teacher's data.
+export function clearTeacherDashboardCache() {
+    teacherDashboardGeneration += 1;
+    teacherDashboardCache = null;
+    teacherDashboardInFlight = null;
+}
+
+export async function getTeacherDashboard({ force = false } = {}) {
+    if (!force && teacherDashboardCache && Date.now() - teacherDashboardCache.at < TEACHER_DASHBOARD_TTL_MS) {
+        return teacherDashboardCache.data;
     }
+    if (!force && teacherDashboardInFlight) return teacherDashboardInFlight;
+
+    const generation = teacherDashboardGeneration;
+    teacherDashboardInFlight = apiClient.get('/api/teacher/dashboard')
+        .then(({ data }) => {
+            if (generation === teacherDashboardGeneration) {
+                teacherDashboardCache = { at: Date.now(), data };
+            }
+            return data;
+        })
+        .catch((error) => {
+            throw error?.response?.data || error;
+        })
+        .finally(() => {
+            if (generation === teacherDashboardGeneration) {
+                teacherDashboardInFlight = null;
+            }
+        });
+
+    return teacherDashboardInFlight;
 }
 
 export async function getTeacherClasses() {

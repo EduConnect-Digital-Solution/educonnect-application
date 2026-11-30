@@ -1,7 +1,8 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import jsconfigPaths from 'vite-jsconfig-paths';
+import { sentryVitePlugin } from '@sentry/bundler-plugins/vite';
 
 /**
  * Vite config with PWA-friendly settings.
@@ -11,11 +12,22 @@ import jsconfigPaths from 'vite-jsconfig-paths';
  * - Asset filenames include content hash for cache busting
  * - Build output organized by asset type
  */
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+    const env = loadEnv(mode, process.cwd(), '');
+    const sentryAuthToken = env.SENTRY_AUTH_TOKEN || process.env.SENTRY_AUTH_TOKEN;
+
+    return {
     plugins: [
         react(),
         tailwindcss(),
         jsconfigPaths(),
+        // Keep the Sentry plugin last so it sees the final bundle and source maps.
+        ...(sentryAuthToken ? [sentryVitePlugin({
+            org: 'educonnect-m9',
+            project: 'educonnect-frontend',
+            authToken: sentryAuthToken,
+            sourcemaps: { filesToDeleteAfterUpload: ['./dist/**/*.map'] },
+        })] : []),
     ],
 
     resolve: {
@@ -56,8 +68,9 @@ export default defineConfig({
             },
         },
 
-        // Source maps for production debugging (disable if concerned about size)
-        sourcemap: false,
+        // Source maps are hidden in the build and uploaded to Sentry when an auth
+        // token is present, then deleted so they are not served publicly.
+        sourcemap: sentryAuthToken ? 'hidden' : false,
 
         // Chunk size warning threshold
         chunkSizeWarningLimit: 600,
@@ -65,4 +78,5 @@ export default defineConfig({
 
     // Explicitly handle sw.js as a static asset (don't process through Vite)
     publicDir: 'public',
+    };
 });
