@@ -4,14 +4,16 @@ import TeacherLayout from './components/layout/TeacherLayout.jsx';
 import { SectionLoader } from '../../../components/brand/BrandLoader.jsx';
 import { notify } from '../../../components/patterns/toastBus.js';
 import { getTeacherClasses } from '../../auth/authAPIs.js';
+import { getEffectivePolicy } from './services/scoreEntryAPIs.js';
 import {
   createTeacherAssignment, getAssignmentSubmissions, gradeAssignmentSubmission, listTeacherAssignments
 } from './services/teacherAssignmentsAPI.js';
 
-const blank = { title: '', subject: '', classId: '', dueAt: '', maxScore: 100, description: '', allowLate: false, allowResubmission: false, maxAttempts: 2 };
+const blank = { title: '', subject: '', classId: '', dueAt: '', maxScore: 100, description: '', allowLate: false, allowResubmission: false, maxAttempts: 2, caComponentId: '', caPoints: '', shareCaComponent: false };
 
 export default function TeacherAssignmentsPage() {
   const [classes, setClasses] = useState([]);
+  const [components, setComponents] = useState([]);
   const [assignments, setAssignments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [composer, setComposer] = useState(false);
@@ -36,6 +38,16 @@ export default function TeacherAssignmentsPage() {
 
   useEffect(() => { load(); }, []);
 
+  useEffect(() => {
+    const className = classes.find((row) => row.id === form.classId)?.name;
+    if (!className || !form.subject.trim()) { setComponents([]); return; }
+    let alive = true;
+    getEffectivePolicy(className, form.subject.trim())
+      .then((result) => { if (alive) setComponents(result?.data?.policy?.caComponents || []); })
+      .catch(() => { if (alive) setComponents([]); });
+    return () => { alive = false; };
+  }, [classes, form.classId, form.subject]);
+
   const create = async () => {
     if (!form.title.trim() || !form.dueAt || !form.subject.trim()) {
       notify.error('Title, subject and due date are required.');
@@ -46,6 +58,9 @@ export default function TeacherAssignmentsPage() {
       await createTeacherAssignment({
         ...form,
         classId: form.classId || undefined,
+        caComponentId: form.caComponentId || undefined,
+        caPoints: form.caPoints === '' ? undefined : Number(form.caPoints),
+        countsTowardCA: Boolean(form.caComponentId),
         dueAt: new Date(form.dueAt).toISOString()
       });
       notify.success('Assignment published.');
@@ -134,6 +149,25 @@ export default function TeacherAssignmentsPage() {
                 <input type="number" value={form.maxScore} onChange={(e) => setForm((f) => ({ ...f, maxScore: e.target.value }))} placeholder="Max score" className="rounded-xl border border-gray-200 px-3 py-2 text-xs dark:bg-slate-800 dark:border-slate-700 dark:text-white" />
               </div>
               <textarea value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} rows={4} placeholder="Instructions or questions" className="w-full rounded-xl border border-gray-200 p-3 text-sm dark:bg-slate-800 dark:border-slate-700 dark:text-white" />
+              {components.length > 0 && (
+                <div className="rounded-xl border border-gray-200 p-3 dark:border-slate-700">
+                  <p className="text-[11px] font-bold uppercase tracking-wide text-gray-400">Counts toward assessment</p>
+                  <select value={form.caComponentId} onChange={(e) => setForm((f) => ({ ...f, caComponentId: e.target.value }))} className="mt-1 w-full rounded-lg border border-gray-200 px-2 py-1.5 text-xs dark:bg-slate-800 dark:border-slate-700 dark:text-white">
+                    <option value="">Not part of a CA component</option>
+                    {components.map((component) => <option key={component.id} value={component.id}>{component.name} (max {component.maxScore})</option>)}
+                  </select>
+                  {form.caComponentId && (
+                    <div className="mt-2 flex flex-wrap items-center gap-3">
+                      <label className="flex items-center gap-2 text-[11px] font-semibold text-gray-600 dark:text-slate-300">
+                        Points <input type="number" value={form.caPoints} onChange={(e) => setForm((f) => ({ ...f, caPoints: e.target.value }))} placeholder="Default" className="w-20 rounded-lg border border-gray-200 px-2 py-1 text-xs dark:bg-slate-800 dark:border-slate-700 dark:text-white" />
+                      </label>
+                      <label className="flex items-center gap-2 text-[11px] font-semibold text-gray-600 dark:text-slate-300">
+                        <input type="checkbox" checked={form.shareCaComponent} onChange={(e) => setForm((f) => ({ ...f, shareCaComponent: e.target.checked }))} /> Share this component with other assignments
+                      </label>
+                    </div>
+                  )}
+                </div>
+              )}
               <label className="flex items-center gap-2 text-xs font-semibold text-gray-600 dark:text-slate-300"><input type="checkbox" checked={form.allowLate} onChange={(e) => setForm((f) => ({ ...f, allowLate: e.target.checked }))} /> Allow late submission</label>
               <label className="flex items-center gap-2 text-xs font-semibold text-gray-600 dark:text-slate-300"><input type="checkbox" checked={form.allowResubmission} onChange={(e) => setForm((f) => ({ ...f, allowResubmission: e.target.checked }))} /> Allow resubmission after feedback</label>
             </div>

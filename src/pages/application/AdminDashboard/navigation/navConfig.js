@@ -3,6 +3,7 @@ import {
     Users,
     GraduationCap,
     ClipboardCheck,
+    MessageSquareWarning,
     Wallet,
     Megaphone,
     BarChart3,
@@ -42,6 +43,7 @@ export const ROUTES = {
     timetableBuilder:`${BASE}/academics/timetables/builder`,
 
     attendance:      `${BASE}/attendance`,
+    attendanceDisputes: `${BASE}/attendance/disputes`,
 
     financeOverview: `${BASE}/finance/overview`,
     feeStructures:   `${BASE}/finance/structures`,
@@ -111,6 +113,11 @@ export const NAV_GROUPS = [
         link: ROUTES.attendance,
     },
     {
+        name: 'Attendance Concerns',
+        icon: MessageSquareWarning,
+        link: ROUTES.attendanceDisputes,
+    },
+    {
         name: 'Finance',
         icon: Wallet,
         base: `${BASE}/finance`,
@@ -166,6 +173,7 @@ export const PAGE_INDEX = [
     { label: 'Timetables',          group: 'Navigation', route: ROUTES.timetables,       keywords: 'timetable library schedule periods' },
     { label: 'Timetable Builder',   group: 'Navigation', route: ROUTES.timetableBuilder, keywords: 'timetable builder schedule editor config' },
     { label: 'Attendance',          group: 'Navigation', route: ROUTES.attendance,       keywords: 'register absent present roll call' },
+    { label: 'Attendance Concerns', group: 'Navigation', route: ROUTES.attendanceDisputes, keywords: 'dispute correction concern register override' },
     { label: 'Finance Overview',    group: 'Navigation', route: ROUTES.financeOverview,  keywords: 'fees money collections' },
     { label: 'Fee Structures',      group: 'Navigation', route: ROUTES.feeStructures,    keywords: 'fees tuition billing setup' },
     { label: 'Invoices',            group: 'Navigation', route: ROUTES.invoices,         keywords: 'fees bills billing' },
