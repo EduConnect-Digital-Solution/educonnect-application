@@ -4,6 +4,12 @@ import { Bell, CheckCheck } from 'lucide-react';
 import { default as Loader2 } from '@/components/brand/LoaderIcon.jsx';
 import { formatSchoolDateTime } from '../../utils/schoolLocale.js';
 import { listNotifications, markNotificationRead, markAllNotificationsRead } from './notificationsAPI.js';
+import { useAuth } from '../../contexts/AuthContext.jsx';
+import {
+  getStudentNotifications,
+  markStudentNotificationRead,
+  markAllStudentNotificationsRead
+} from '../../pages/application/StudentDashboard/services/studentAPIs.js';
 
 const REFRESH_MS = 2 * 60 * 1000;
 
@@ -13,6 +19,11 @@ const isInAppPath = (link) => typeof link === 'string' && /^\/(?![/\\])[^\s\\]*$
 /** The signed-in person's notifications (admin, teacher or parent), in a bell with a dropdown. */
 export default function NotificationBell() {
     const navigate = useNavigate();
+    const { user } = useAuth();
+    const isStudent = user?.role === 'student';
+    const list = isStudent ? getStudentNotifications : listNotifications;
+    const markOne = isStudent ? markStudentNotificationRead : markNotificationRead;
+    const markAllApi = isStudent ? markAllStudentNotificationsRead : markAllNotificationsRead;
     const ref = useRef(null);
     const [open, setOpen] = useState(false);
     const [items, setItems] = useState([]);
@@ -26,7 +37,7 @@ export default function NotificationBell() {
         const request = ++requestRef.current;
         setLoading(true);
         try {
-            const data = await listNotifications({ limit: 10 });
+            const data = await list({ limit: 10 });
             if (request !== requestRef.current) return;
             setItems(data.notifications);
             setUnread(data.unreadCount);
@@ -36,7 +47,7 @@ export default function NotificationBell() {
         } finally {
             if (request === requestRef.current) setLoading(false);
         }
-    }, []);
+    }, [list]);
 
     // Load once, then now and then while the tab is in view
     useEffect(() => {
@@ -62,7 +73,7 @@ export default function NotificationBell() {
         if (!item.isRead) {
             setItems((list) => list.map((n) => (n.id === item.id ? { ...n, isRead: true } : n)));
             setUnread((n) => Math.max(n - 1, 0));
-            markNotificationRead(item.id).catch(() => load());
+            markOne(item.id).catch(() => load());
         }
         if (isInAppPath(item.link)) {
             setOpen(false);
@@ -77,7 +88,7 @@ export default function NotificationBell() {
         setItems((list) => list.map((n) => ({ ...n, isRead: true })));
         setUnread(0);
         try {
-            await markAllNotificationsRead();
+            await markAllApi();
         } catch (e) {
             setItems(before.items);
             setUnread(before.unread);

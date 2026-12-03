@@ -87,7 +87,7 @@ export default function AuthPage() {
 
     const handleLogin = async () => {
         if (!formData.schoolId.trim()) return showToast('Please enter your School ID.');
-        if (!formData.email.trim()) return showToast('Please enter your email address.');
+        if (!formData.email.trim()) return showToast('Please enter your email or admission number.');
         if (!formData.password) return showToast('Please enter your password.');
         if (isLoading) return; // Enter pressed again while the first attempt is still in flight
 
@@ -206,6 +206,7 @@ export default function AuthPage() {
                                 <RoleCard title="School Administrator" description="Manage staff, students, and school data" icon="🏫" onClick={() => handleRoleSelection('admin')} />
                                 <RoleCard title="Teacher" description="Access classrooms, grades, and lessons" icon="📚" onClick={() => handleRoleSelection('teacher')} />
                                 <RoleCard title="Parent" description="Monitor your child's progress" icon="👨‍👩‍👧" onClick={() => handleRoleSelection('parent')} />
+                                <RoleCard title="Student" description="Your timetable, results and assignments" icon="🎓" onClick={() => handleRoleSelection('student')} />
                             </div>
                             <p className="text-center text-xs text-gray-400 font-medium uppercase tracking-widest">Secure Access Portal</p>
                         </div>
@@ -273,8 +274,8 @@ export default function AuthPage() {
                                 <Field label="School ID" required>
                                     <input type="text" value={formData.schoolId} onChange={e => setFormData(p => ({ ...p, schoolId: e.target.value }))} placeholder="e.g. NUM1234" className={inputCls} />
                                 </Field>
-                                <Field label="Email" required>
-                                    <input type="email" value={formData.email} onChange={e => setFormData(p => ({ ...p, email: e.target.value }))} placeholder="Enter your email address" className={inputCls} />
+                                <Field label="Email or admission number" required>
+                                    <input type="text" value={formData.email} onChange={e => setFormData(p => ({ ...p, email: e.target.value }))} placeholder="Email or admission number" className={inputCls} />
                                 </Field>
                                 <Field label="Password" required>
                                     <div className="relative">

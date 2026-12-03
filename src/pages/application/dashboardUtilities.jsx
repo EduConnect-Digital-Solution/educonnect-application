@@ -17,6 +17,7 @@ import './dark-mode.css'
 import { getTheme, toggleTheme } from "../../utils/theme.js";
 import { getAcademicProfile } from "./AdminDashboard/timetable/timetableAPIs.js";
 import { getParentDashboard, getTeacherDashboard } from "../auth/authAPIs.js";
+import { getStudentDashboard as getStudentPortalDashboard } from "./StudentDashboard/services/studentAPIs.js";
 
 let cachedAcademicContext = null;
 
@@ -74,6 +75,10 @@ export const Header = () => {
                         yearName = res.data.school.currentAcademicYear?.name || 'No Active Year';
                         termName = res.data.school.currentAcademicTerm?.name || 'No Active Term';
                     }
+                } else if (role === 'student') {
+                    res = await getStudentPortalDashboard();
+                    yearName = res?.term?.academicYear || 'No Active Year';
+                    termName = res?.term?.termName || 'No Active Term';
                 } else {
                     res = await getAcademicProfile();
                     if (res.success && res.data?.school) {
