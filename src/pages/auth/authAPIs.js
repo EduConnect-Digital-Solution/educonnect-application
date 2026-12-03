@@ -511,3 +511,12 @@ export const ResetPassword = (payload) => postAuth('/api/school/auth/reset-passw
 export const ForgotUserPassword = (payload) => postAuth('/api/user/auth/forgot-password', payload);
 export const ResetUserPassword = (payload) => postAuth('/api/user/auth/reset-password', payload);
 
+
+export async function inviteStudentPortal(studentId) {
+    try {
+        const { data } = await apiClient.post(`/api/students/${studentId}/invite`);
+        return data;
+    } catch (error) {
+        throw error?.response?.data || error;
+    }
+}

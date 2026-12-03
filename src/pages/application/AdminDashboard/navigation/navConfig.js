@@ -52,6 +52,7 @@ export const ROUTES = {
 
     announcements:   `${BASE}/communication/announcements`,
     events:          `${BASE}/communication/events`,
+    noticeBoard:     `${BASE}/communication/notice-board`,
     deliveryLogs:    `${BASE}/communication/delivery-logs`,
 
     reports:         `${BASE}/reports`,
@@ -127,6 +128,7 @@ export const NAV_GROUPS = [
         icon: Megaphone,
         base: `${BASE}/communication`,
         children: [
+            { name: 'Notice Board',  link: ROUTES.noticeBoard },
             { name: 'Announcements', link: ROUTES.announcements },
             { name: 'Events',        link: ROUTES.events },
             { name: 'Delivery Logs', link: ROUTES.deliveryLogs },

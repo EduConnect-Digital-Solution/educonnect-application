@@ -26,7 +26,7 @@ const ProtectedRoute = ({ children, requiredRole = null }) => {
 
     if (requiredRole && user?.role !== requiredRole) {
         // Redirect to appropriate dashboard if role doesn't match
-        const home = ['admin', 'teacher', 'parent'].includes(user?.role) ? `/dashboard/${user.role}` : '/';
+        const home = ['admin', 'teacher', 'parent', 'student'].includes(user?.role) ? `/dashboard/${user.role}` : '/';
         return <Navigate to={home} replace />;
     }
 

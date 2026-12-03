@@ -11,7 +11,7 @@ const CHANNELS = [
     { key: 'email', label: 'Email', hint: 'Sent through the school email service.' },
     { key: 'in_app', label: 'In-app', hint: 'Shown inside the EduConnect app.' },
     { key: 'push', label: 'Push', hint: 'Phone and desktop alerts for people who installed the app and allowed notifications.' },
-    { key: 'sms', label: 'SMS', hint: 'Not connected yet.', disabled: true },
+    { key: 'sms', label: 'SMS', hint: 'Togglable, but no SMS credits are available yet.' },
 ];
 const CATEGORIES = [
     { key: 'attendance', label: 'Attendance', hint: 'The evening email to parents about absent or late periods (switch it on under Attendance Policy).' },

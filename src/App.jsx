@@ -89,6 +89,17 @@ const AttendanceRegisterPage = lazy(() => import("./pages/application/TeacherDas
 const MyTimetablePage                = lazy(() => import("./pages/application/TeacherDashboard/MyTimetablePage.jsx"));
 const ScoreEntryPage                 = lazy(() => import("./pages/application/TeacherDashboard/ScoreEntryPage.jsx"));
 const TeacherAssessmentPoliciesPage  = lazy(() => import("./pages/application/TeacherDashboard/TeacherAssessmentPoliciesPage.jsx"));
+const TeacherAssignmentsManager = lazy(() => import("./pages/application/TeacherDashboard/AssignmentsManager.jsx"));
+
+// Student Pages
+const StudentDashboardPage = lazy(() => import("./pages/application/StudentDashboard/pages/StudentDashboard.jsx"));
+const StudentAcademicsPage = lazy(() => import("./pages/application/StudentDashboard/pages/MyAcademics.jsx"));
+const StudentAssignmentsPage = lazy(() => import("./pages/application/StudentDashboard/pages/AssignmentsPage.jsx"));
+const StudentTeachersPage = lazy(() => import("./pages/application/StudentDashboard/pages/TeachersDirectoryPage.jsx"));
+const StudentProfilePageView = lazy(() => import("./pages/application/StudentDashboard/pages/StudentProfilePage.jsx"));
+const StudentSettingsPageView = lazy(() => import("./pages/application/StudentDashboard/pages/StudentSettingsPage.jsx"));
+const StudentAttendancePageView = lazy(() => import("./pages/application/StudentDashboard/pages/StudentAttendancePage.jsx"));
+const NoticeBoardPage = lazy(() => import("./pages/application/NoticeBoard/NoticeBoardPage.jsx"));
 
 
 
@@ -179,6 +190,7 @@ function AppRoutes() {
                 <Route path="/dashboard/admin/communication/announcements" element={<ProtectedRoute requiredRole="admin"><AnnouncementsPage /></ProtectedRoute>} />
                 <Route path="/dashboard/admin/communication/events"        element={<ProtectedRoute requiredRole="admin"><EventPage /></ProtectedRoute>} />
                 <Route path="/dashboard/admin/communication/delivery-logs" element={<ProtectedRoute requiredRole="admin"><DeliveryLogsPage /></ProtectedRoute>} />
+                <Route path="/dashboard/admin/communication/notice-board" element={<ProtectedRoute requiredRole="admin"><NoticeBoardPage /></ProtectedRoute>} />
 
                 {/* Reports */}
                 <Route path="/dashboard/admin/reports" element={<ProtectedRoute requiredRole="admin"><ReportsHubPage /></ProtectedRoute>} />
@@ -229,6 +241,20 @@ function AppRoutes() {
                 <Route path="/dashboard/parent/attendance" element={<ProtectedRoute requiredRole="parent"><ParentAttendancePage /></ProtectedRoute>} />
                 <Route path="/dashboard/parent/fees" element={<ProtectedRoute requiredRole="parent"><ParentFeesPage /></ProtectedRoute>} />
                 <Route path="/dashboard/parent/profile" element={<ProtectedRoute requiredRole="parent"><ParentProfilePage /></ProtectedRoute>} />
+                <Route path="/dashboard/parent/notices" element={<ProtectedRoute requiredRole="parent"><NoticeBoardPage /></ProtectedRoute>} />
+
+                {/* Student Protected Routes */}
+                <Route path="/dashboard/student" element={<ProtectedRoute requiredRole="student"><StudentDashboardPage /></ProtectedRoute>} />
+                <Route path="/dashboard/student/academics" element={<ProtectedRoute requiredRole="student"><StudentAcademicsPage /></ProtectedRoute>} />
+                <Route path="/dashboard/student/assignments" element={<ProtectedRoute requiredRole="student"><StudentAssignmentsPage /></ProtectedRoute>} />
+                <Route path="/dashboard/student/teachers" element={<ProtectedRoute requiredRole="student"><StudentTeachersPage /></ProtectedRoute>} />
+                <Route path="/dashboard/student/attendance" element={<ProtectedRoute requiredRole="student"><StudentAttendancePageView /></ProtectedRoute>} />
+                <Route path="/dashboard/student/notices" element={<ProtectedRoute requiredRole="student"><NoticeBoardPage /></ProtectedRoute>} />
+                <Route path="/dashboard/student/profile" element={<ProtectedRoute requiredRole="student"><StudentProfilePageView /></ProtectedRoute>} />
+                <Route path="/dashboard/student/settings" element={<ProtectedRoute requiredRole="student"><StudentSettingsPageView /></ProtectedRoute>} />
+
+                {/* Shared notice board, for any signed-in school member */}
+                <Route path="/dashboard/notices" element={<ProtectedRoute><NoticeBoardPage /></ProtectedRoute>} />
 
                 {/* Teacher Protected Routes */}
                 <Route path="/dashboard/teacher" element={<ProtectedRoute requiredRole="teacher"><TeacherDashboard /></ProtectedRoute>} />
@@ -241,6 +267,8 @@ function AppRoutes() {
                 <Route path="/dashboard/teacher/score-entry" element={<ProtectedRoute requiredRole="teacher"><ScoreEntryPage /></ProtectedRoute>} />
                 <Route path="/dashboard/teacher/lesson-plans" element={<ProtectedRoute requiredRole="teacher"><TeacherLessonPlansPage /></ProtectedRoute>} />
                 <Route path="/dashboard/teacher/assessment-policies" element={<ProtectedRoute requiredRole="teacher"><TeacherAssessmentPoliciesPage /></ProtectedRoute>} />
+                <Route path="/dashboard/teacher/assignments" element={<ProtectedRoute requiredRole="teacher"><TeacherAssignmentsManager /></ProtectedRoute>} />
+                <Route path="/dashboard/teacher/notices" element={<ProtectedRoute requiredRole="teacher"><NoticeBoardPage /></ProtectedRoute>} />
 
                 <Route path="*" element={<Navigate to="/" />} />
 

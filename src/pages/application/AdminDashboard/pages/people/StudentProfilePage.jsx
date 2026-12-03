@@ -1,7 +1,7 @@
 import { formatSchoolDate } from '../../../../../utils/schoolLocale.js';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { PencilLine, Power, Trash2, ClipboardCheck, ClipboardList, Wallet, Users, UserPlus, FilePlus2, RefreshCw, FolderArchive } from 'lucide-react';
+import { PencilLine, Power, Trash2, ClipboardCheck, ClipboardList, Wallet, Users, UserPlus, FilePlus2, RefreshCw, FolderArchive, KeyRound } from 'lucide-react';
 import DocumentChecklist from '../../components/documents/DocumentChecklist.jsx';
 import { default as Loader2 } from '@/components/brand/LoaderIcon.jsx';
 import AdminLayout from '../../components/layout/AdminLayout.jsx';
@@ -9,7 +9,7 @@ import {
     DetailPage, EmptyState, Timeline, Drawer, Field, inputClass,
     ConfirmDestructiveDialog, ImageUploadField, pushToast,
 } from '../../../../../components/patterns';
-import { getStudentInfoAdmin, updateStudent, deleteStudent, toggleStudentStatus } from '../../../../auth/authAPIs.js';
+import { getStudentInfoAdmin, updateStudent, deleteStudent, toggleStudentStatus, inviteStudentPortal } from '../../../../auth/authAPIs.js';
 import { getSchoolClasses } from '../../services/classAPIs.js';
 import { getClassArms } from '../../services/armAPIs.js';
 import { useAuth } from '../../../../../contexts/AuthContext.jsx';
@@ -57,6 +57,8 @@ export default function StudentProfilePage() {
     const [removeOpen, setRemoveOpen] = useState(false);
     const [statusOpen, setStatusOpen] = useState(false);
     const [docsOpen, setDocsOpen] = useState(false);
+    const [portalCredentials, setPortalCredentials] = useState(null);
+    const [issuingPortal, setIssuingPortal] = useState(false);
 
     const load = useCallback(async () => {
         setLoading(true);
@@ -116,6 +118,18 @@ export default function StudentProfilePage() {
     useEffect(() => { load(); }, [load]);
 
     /* ── Edit drawer handlers ─────── */
+    const issuePortalLogin = async () => {
+        setIssuingPortal(true);
+        try {
+            const result = await inviteStudentPortal(studentId);
+            setPortalCredentials(result?.data || result);
+        } catch (err) {
+            pushToast({ message: err?.message || 'Could not issue the portal login.', type: 'error' });
+        } finally {
+            setIssuingPortal(false);
+        }
+    };
+
     const openEdit = () => {
         setForm({
             firstName: student.firstName,
@@ -228,6 +242,7 @@ export default function StudentProfilePage() {
                 subtitle={student?.email || 'No email on record'}
                 status={student?.isActive ? 'active' : 'inactive'}
                 primaryActions={[
+                    { id: 'portal', label: issuingPortal ? 'Issuing…' : 'Portal login', icon: KeyRound, onClick: issuePortalLogin, variant: 'outline' },
                     { id: 'edit', label: 'Edit', icon: PencilLine, onClick: openEdit, variant: 'outline' },
                     { id: 'documents', label: 'Documents', icon: FolderArchive, onClick: () => setDocsOpen(true), variant: 'outline' },
                 ]}
@@ -393,6 +408,20 @@ export default function StudentProfilePage() {
                     </div>
                 }
             />
+
+            {portalCredentials && (
+                <div className="fixed inset-0 z-[120] grid place-items-center bg-black/40 p-4">
+                    <div className="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl">
+                        <h2 className="text-base font-extrabold text-gray-900">Student portal login</h2>
+                        <p className="mt-1 text-xs text-gray-500">Share these once. The pupil signs in with the admission number and this temporary password.</p>
+                        <div className="mt-4 space-y-2 rounded-xl bg-gray-50 p-3 text-sm">
+                            <p><span className="text-gray-400">Admission / username:</span> <strong>{portalCredentials.username}</strong></p>
+                            <p><span className="text-gray-400">Temporary password:</span> <strong className="font-mono">{portalCredentials.temporaryPassword}</strong></p>
+                        </div>
+                        <button onClick={() => setPortalCredentials(null)} className="mt-4 w-full rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-bold text-white">Done</button>
+                    </div>
+                </div>
+            )}
 
             {/* ── Edit drawer (≤5 fields → drawer, per FormKit rules) ───── */}
             <Drawer
