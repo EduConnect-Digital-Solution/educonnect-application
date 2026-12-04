@@ -8,6 +8,12 @@ import { getClassArms } from '../../services/armAPIs.js';
 import { getSchoolSubjects } from '../../services/subjectAPIs.js';
 import { createElectiveGroup, listElectiveGroups, updateElectiveGroup } from '../../services/electiveGroupAPIs.js';
 
+const toLocalInput = (iso) => {
+  if (!iso) return '';
+  const date = new Date(iso);
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+};
+
 const EMPTY = {
   name: '', code: '', category: 'religious', classId: '', armId: '',
   selectionMode: 'choose_one', minSelections: 1, maxSelections: 1,
@@ -56,8 +62,8 @@ const ElectiveGroupsPage = () => {
       classId: group.classId || '', armId: group.armId || '',
       selectionMode: group.selectionMode, minSelections: group.minSelections, maxSelections: group.maxSelections,
       allowStudentSelection: group.allowStudentSelection,
-      selectionOpensAt: group.selectionOpensAt ? group.selectionOpensAt.slice(0, 16) : '',
-      selectionClosesAt: group.selectionClosesAt ? group.selectionClosesAt.slice(0, 16) : '',
+      selectionOpensAt: toLocalInput(group.selectionOpensAt),
+      selectionClosesAt: toLocalInput(group.selectionClosesAt),
       subjectIds: (group.options || []).map((option) => option.subjectId)
     });
     setOpen(true);
@@ -74,8 +80,8 @@ const ElectiveGroupsPage = () => {
         ...form,
         classId: form.classId || undefined,
         armId: form.armId || undefined,
-        selectionOpensAt: form.selectionOpensAt || undefined,
-        selectionClosesAt: form.selectionClosesAt || undefined
+        selectionOpensAt: form.selectionOpensAt ? new Date(form.selectionOpensAt).toISOString() : undefined,
+        selectionClosesAt: form.selectionClosesAt ? new Date(form.selectionClosesAt).toISOString() : undefined
       };
       if (editingId) await updateElectiveGroup(editingId, payload);
       else await createElectiveGroup(payload);
