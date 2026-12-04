@@ -1,12 +1,15 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Mail, MessageCircle, Phone, Search } from 'lucide-react';
 import StudentLayout from '../components/layout/StudentLayout.jsx';
 import { Avatar } from '../../../../components/patterns/index.js';
 import { SectionLoader } from '../../../../components/brand/BrandLoader.jsx';
 import { getStudentTeachers } from '../services/studentAPIs.js';
+import { startConversation } from '../../Messages/services/messagesAPI.js';
 import { notify } from '../../../../components/patterns/toastBus.js';
 
 const TeachersDirectoryPage = () => {
+  const navigate = useNavigate();
   const [teachers, setTeachers] = useState([]);
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
@@ -67,7 +70,14 @@ const TeachersDirectoryPage = () => {
               </div>
               <button
                 type="button"
-                onClick={() => { if (teacher.contact?.email) window.location.href = `mailto:${teacher.contact.email}`; else notify.info('In-app messaging is being enabled for your school.'); }}
+                onClick={async () => {
+                  try {
+                    const result = await startConversation(teacher.teacherId);
+                    navigate(`/dashboard/messages?conversation=${result.conversationId}`);
+                  } catch (err) {
+                    notify.error(err?.response?.data?.message || 'Messaging is not enabled for this teacher.');
+                  }
+                }}
                 className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-blue-300 px-3 py-2 text-xs font-bold text-blue-700 hover:bg-blue-50 dark:border-blue-800 dark:text-blue-300 dark:hover:bg-blue-950/30"
               >
                 <MessageCircle size={13} /> Message

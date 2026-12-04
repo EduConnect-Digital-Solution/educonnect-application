@@ -4,6 +4,7 @@ import {
     GraduationCap,
     ClipboardCheck,
     MessageSquareWarning,
+    MessageCircle,
     Wallet,
     Megaphone,
     BarChart3,
@@ -54,6 +55,9 @@ export const ROUTES = {
 
     announcements:   `${BASE}/communication/announcements`,
     events:          `${BASE}/communication/events`,
+    messages:        '/dashboard/messages',
+    messageReports:  `${BASE}/communication/message-reports`,
+    messagingPolicy: `${BASE}/settings/messaging`,
     noticeBoard:     `${BASE}/communication/notice-board`,
     deliveryLogs:    `${BASE}/communication/delivery-logs`,
 
@@ -135,6 +139,8 @@ export const NAV_GROUPS = [
         icon: Megaphone,
         base: `${BASE}/communication`,
         children: [
+            { name: 'Messages',      link: ROUTES.messages },
+            { name: 'Message Reports', link: ROUTES.messageReports },
             { name: 'Notice Board',  link: ROUTES.noticeBoard },
             { name: 'Announcements', link: ROUTES.announcements },
             { name: 'Events',        link: ROUTES.events },
@@ -174,6 +180,9 @@ export const PAGE_INDEX = [
     { label: 'Timetable Builder',   group: 'Navigation', route: ROUTES.timetableBuilder, keywords: 'timetable builder schedule editor config' },
     { label: 'Attendance',          group: 'Navigation', route: ROUTES.attendance,       keywords: 'register absent present roll call' },
     { label: 'Attendance Concerns', group: 'Navigation', route: ROUTES.attendanceDisputes, keywords: 'dispute correction concern register override' },
+    { label: 'Messages',            group: 'Navigation', route: ROUTES.messages,          keywords: 'chat conversation private message' },
+    { label: 'Message Reports',     group: 'Navigation', route: ROUTES.messageReports,   keywords: 'abuse report message moderation' },
+    { label: 'Messaging Policy',    group: 'Settings',   route: ROUTES.messagingPolicy, keywords: 'roles messaging permission matrix' },
     { label: 'Finance Overview',    group: 'Navigation', route: ROUTES.financeOverview,  keywords: 'fees money collections' },
     { label: 'Fee Structures',      group: 'Navigation', route: ROUTES.feeStructures,    keywords: 'fees tuition billing setup' },
     { label: 'Invoices',            group: 'Navigation', route: ROUTES.invoices,         keywords: 'fees bills billing' },

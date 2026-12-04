@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
     School, CalendarDays, Globe2, ClipboardCheck, Wallet, MessagesSquare,
-    BellRing, ShieldCheck, FolderArchive, DatabaseZap, ScrollText, ChevronRight,
+    BellRing, ShieldCheck, FolderArchive, DatabaseZap, ScrollText, ChevronRight, MessageCircle,
     SplitSquareVertical,
 } from 'lucide-react';
 import AdminLayout from '../../components/layout/AdminLayout.jsx';
@@ -68,6 +68,13 @@ const SECTIONS = [
         title: 'Notifications',
         description: 'Default channels (email, in-app, push) and which messages the school sends.',
         to: ROUTES.settingsNotifications,
+        live: true,
+    },
+    {
+        icon: MessageCircle,
+        title: 'Messaging Policy',
+        description: 'Choose which groups may message each other, who can start a conversation, and the scope.',
+        to: ROUTES.messagingPolicy,
         live: true,
     },
     {
