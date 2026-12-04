@@ -14,10 +14,11 @@ import { getSchoolClasses } from '../../services/classAPIs.js';
 import { ROUTES } from '../../navigation/navConfig.js';
 
 const AUDIENCES = [
-    ['everyone', 'Everyone', 'All parents and teachers'],
+    ['everyone', 'Everyone', 'All parents, teachers and students'],
     ['parents', 'Parents', 'All parents and guardians'],
     ['teachers', 'Teachers', 'All teachers'],
-    ['classes', 'Specific classes', 'Parents of pupils in the classes you pick, and the teachers of those classes'],
+    ['students', 'Students', 'All students with a portal login'],
+    ['classes', 'Specific classes', 'Pupils in the classes you pick, their parents and their teachers'],
 ];
 const AUDIENCE_LABEL = Object.fromEntries(AUDIENCES.map(([v, l]) => [v, l]));
 const STATUS = { draft: ['Draft', 'gray'], sending: ['Sending', 'amber'], sent: ['Sent', 'green'] };
@@ -214,7 +215,7 @@ export default function AnnouncementsPage() {
                 {!error && data && data.length === 0 && (
                     <div className="bg-white border border-gray-200 rounded-2xl">
                         <EmptyState variant="first-use" title="No announcements yet"
-                            description="Share news, reminders and notices with parents and teachers."
+                            description="Share news, reminders and notices with parents, teachers and students."
                             action={{ label: 'New announcement', onClick: openCreate }} />
                     </div>
                 )}

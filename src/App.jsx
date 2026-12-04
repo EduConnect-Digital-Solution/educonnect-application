@@ -99,6 +99,8 @@ const StudentTeachersPage = lazy(() => import("./pages/application/StudentDashbo
 const StudentProfilePageView = lazy(() => import("./pages/application/StudentDashboard/pages/StudentProfilePage.jsx"));
 const StudentSettingsPageView = lazy(() => import("./pages/application/StudentDashboard/pages/StudentSettingsPage.jsx"));
 const StudentAttendancePageView = lazy(() => import("./pages/application/StudentDashboard/pages/StudentAttendancePage.jsx"));
+const StudentFeesPageView = lazy(() => import("./pages/application/StudentDashboard/pages/StudentFeesPage.jsx"));
+const AttendanceDisputesPage = lazy(() => import("./pages/application/AttendanceDisputes/AttendanceDisputesPage.jsx"));
 const NoticeBoardPage = lazy(() => import("./pages/application/NoticeBoard/NoticeBoardPage.jsx"));
 
 
@@ -175,6 +177,7 @@ function AppRoutes() {
 
                 {/* Attendance */}
                 <Route path="/dashboard/admin/attendance" element={<ProtectedRoute requiredRole="admin"><AdminAttendancePage /></ProtectedRoute>} />
+                <Route path="/dashboard/admin/attendance/disputes" element={<ProtectedRoute requiredRole="admin"><AttendanceDisputesPage /></ProtectedRoute>} />
 
                 {/* Finance */}
                 <Route path="/dashboard/admin/finance/overview"   element={<ProtectedRoute requiredRole="admin"><FeeOverviewPage /></ProtectedRoute>} />
@@ -250,6 +253,7 @@ function AppRoutes() {
                 <Route path="/dashboard/student/teachers" element={<ProtectedRoute requiredRole="student"><StudentTeachersPage /></ProtectedRoute>} />
                 <Route path="/dashboard/student/attendance" element={<ProtectedRoute requiredRole="student"><StudentAttendancePageView /></ProtectedRoute>} />
                 <Route path="/dashboard/student/notices" element={<ProtectedRoute requiredRole="student"><NoticeBoardPage /></ProtectedRoute>} />
+                <Route path="/dashboard/student/fees" element={<ProtectedRoute requiredRole="student"><StudentFeesPageView /></ProtectedRoute>} />
                 <Route path="/dashboard/student/profile" element={<ProtectedRoute requiredRole="student"><StudentProfilePageView /></ProtectedRoute>} />
                 <Route path="/dashboard/student/settings" element={<ProtectedRoute requiredRole="student"><StudentSettingsPageView /></ProtectedRoute>} />
 
@@ -263,6 +267,7 @@ function AppRoutes() {
                 <Route path="/dashboard/teacher/students/:class/:subject" element={<ProtectedRoute requiredRole="teacher"><ClassStudents /></ProtectedRoute>} />
                 <Route path="/dashboard/teacher/attendance" element={<ProtectedRoute requiredRole="teacher"><AttendancePage /></ProtectedRoute>} />
                 <Route path="/dashboard/teacher/attendance/register/:scheduleId" element={<ProtectedRoute requiredRole="teacher"><AttendanceRegisterPage /></ProtectedRoute>} />
+                <Route path="/dashboard/teacher/attendance/disputes" element={<ProtectedRoute requiredRole="teacher"><AttendanceDisputesPage /></ProtectedRoute>} />
                 <Route path="/dashboard/teacher/timetable" element={<ProtectedRoute requiredRole="teacher"><MyTimetablePage /></ProtectedRoute>} />
                 <Route path="/dashboard/teacher/score-entry" element={<ProtectedRoute requiredRole="teacher"><ScoreEntryPage /></ProtectedRoute>} />
                 <Route path="/dashboard/teacher/lesson-plans" element={<ProtectedRoute requiredRole="teacher"><TeacherLessonPlansPage /></ProtectedRoute>} />
