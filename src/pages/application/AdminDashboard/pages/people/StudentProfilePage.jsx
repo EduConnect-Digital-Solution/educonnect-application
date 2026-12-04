@@ -1,7 +1,7 @@
 import { formatSchoolDate } from '../../../../../utils/schoolLocale.js';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { PencilLine, Power, Trash2, ClipboardCheck, ClipboardList, Wallet, Users, UserPlus, FilePlus2, RefreshCw, FolderArchive, KeyRound } from 'lucide-react';
+import { PencilLine, Power, Trash2, ClipboardCheck, ClipboardList, Wallet, Users, UserPlus, FilePlus2, RefreshCw, FolderArchive, KeyRound, BookOpenCheck } from 'lucide-react';
 import DocumentChecklist from '../../components/documents/DocumentChecklist.jsx';
 import { default as Loader2 } from '@/components/brand/LoaderIcon.jsx';
 import AdminLayout from '../../components/layout/AdminLayout.jsx';
@@ -12,6 +12,7 @@ import {
 import { getStudentInfoAdmin, updateStudent, deleteStudent, toggleStudentStatus, inviteStudentPortal } from '../../../../auth/authAPIs.js';
 import { getSchoolClasses } from '../../services/classAPIs.js';
 import { getClassArms } from '../../services/armAPIs.js';
+import { getStudentElectives, setStudentElectives } from '../../services/electiveGroupAPIs.js';
 import { useAuth } from '../../../../../contexts/AuthContext.jsx';
 import { ROUTES } from '../../navigation/navConfig.js';
 
@@ -59,6 +60,10 @@ export default function StudentProfilePage() {
     const [docsOpen, setDocsOpen] = useState(false);
     const [portalCredentials, setPortalCredentials] = useState(null);
     const [issuingPortal, setIssuingPortal] = useState(false);
+    const [electiveOpen, setElectiveOpen] = useState(false);
+    const [electives, setElectives] = useState(null);
+    const [electiveChoices, setElectiveChoices] = useState({});
+    const [savingElectives, setSavingElectives] = useState(false);
 
     const load = useCallback(async () => {
         setLoading(true);
@@ -127,6 +132,35 @@ export default function StudentProfilePage() {
             pushToast({ message: err?.message || 'Could not issue the portal login.', type: 'error' });
         } finally {
             setIssuingPortal(false);
+        }
+    };
+
+    const openElectives = async () => {
+        setElectiveOpen(true);
+        setElectives(null);
+        try {
+            const data = await getStudentElectives(studentId);
+            const rows = data?.groups || [];
+            setElectives(rows);
+            setElectiveChoices(Object.fromEntries(rows.map((group) => [group.id, group.selectedSubjectId || ''])));
+        } catch (err) {
+            pushToast({ message: err?.message || 'Could not load electives.', type: 'error' });
+        }
+    };
+
+    const saveElectives = async () => {
+        setSavingElectives(true);
+        try {
+            const selections = (electives || [])
+                .filter((group) => electiveChoices[group.id])
+                .map((group) => ({ groupId: group.id, subjectId: electiveChoices[group.id] }));
+            await setStudentElectives(studentId, selections);
+            pushToast({ message: 'Electives updated.', type: 'success' });
+            setElectiveOpen(false);
+        } catch (err) {
+            pushToast({ message: err?.message || 'Could not save electives.', type: 'error' });
+        } finally {
+            setSavingElectives(false);
         }
     };
 
@@ -243,6 +277,7 @@ export default function StudentProfilePage() {
                 status={student?.isActive ? 'active' : 'inactive'}
                 primaryActions={[
                     { id: 'portal', label: issuingPortal ? 'Issuing…' : 'Portal login', icon: KeyRound, onClick: issuePortalLogin, variant: 'outline' },
+                    { id: 'electives', label: 'Electives', icon: BookOpenCheck, onClick: openElectives, variant: 'outline' },
                     { id: 'edit', label: 'Edit', icon: PencilLine, onClick: openEdit, variant: 'outline' },
                     { id: 'documents', label: 'Documents', icon: FolderArchive, onClick: () => setDocsOpen(true), variant: 'outline' },
                 ]}
@@ -408,6 +443,38 @@ export default function StudentProfilePage() {
                     </div>
                 }
             />
+
+            {electiveOpen && (
+                <div className="fixed inset-0 z-[120] grid place-items-center bg-black/40 p-4">
+                    <div className="w-full max-w-lg max-h-[88vh] overflow-y-auto rounded-2xl bg-white p-5 shadow-xl">
+                        <h2 className="text-base font-extrabold text-gray-900">Student electives</h2>
+                        <p className="mt-1 text-xs text-gray-500">Assign the option this pupil takes. This controls their timetable, attendance and report card.</p>
+                        {!electives ? <p className="py-8 text-center text-xs text-gray-400">Loading…</p> : electives.length === 0 ? (
+                            <p className="py-8 text-center text-xs text-gray-400">No elective groups apply to this pupil.</p>
+                        ) : (
+                            <div className="mt-4 space-y-3">
+                                {electives.map((group) => (
+                                    <div key={group.id} className="rounded-xl border border-gray-200 p-3">
+                                        <p className="text-xs font-bold text-gray-800">{group.name}</p>
+                                        <div className="mt-2 grid gap-1">
+                                            {(group.options || []).map((option) => (
+                                                <label key={option.subjectId} className="flex items-center gap-2 text-xs text-gray-600">
+                                                    <input type="radio" name={`admin-group-${group.id}`} checked={electiveChoices[group.id] === option.subjectId} onChange={() => setElectiveChoices((current) => ({ ...current, [group.id]: option.subjectId }))} />
+                                                    {option.subjectName}
+                                                </label>
+                                            ))}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                        <div className="mt-4 flex justify-end gap-2">
+                            <button onClick={() => setElectiveOpen(false)} className="rounded-lg border border-gray-200 px-3 py-2 text-xs font-bold text-gray-500">Cancel</button>
+                            <button onClick={saveElectives} disabled={savingElectives || !electives} className="rounded-lg bg-blue-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-60">{savingElectives ? 'Saving…' : 'Save electives'}</button>
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {portalCredentials && (
                 <div className="fixed inset-0 z-[120] grid place-items-center bg-black/40 p-4">

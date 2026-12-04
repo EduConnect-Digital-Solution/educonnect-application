@@ -87,7 +87,10 @@ export function detectConflicts(schedules, otherSchedules = []) {
   );
 
   for (const [key, entries] of Object.entries(byClassArmSlot)) {
-    if (entries.length > 1) {
+    const groupIds = entries.map(e => e.subjectGroupId).filter(Boolean);
+    const sameElectiveGroup = groupIds.length === entries.length
+      && new Set(groupIds).size === 1;
+    if (entries.length > 1 && !sameElectiveGroup) {
       const label = entries[0].armName
         ? `${entries[0].className} (${entries[0].armName})`
         : entries[0].className;
