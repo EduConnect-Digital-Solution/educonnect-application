@@ -128,6 +128,7 @@ const MyAcademics = () => {
           <p className="text-xs font-bold text-gray-700 dark:text-slate-200">Need a correction?</p>
           <p className="mt-1 text-xs text-gray-400">Open My Attendance to see previous days and raise a concern about a register.</p>
           <Link to="/dashboard/student/attendance" className="mt-2 inline-flex text-xs font-bold text-blue-700 hover:underline dark:text-blue-300">Open My Attendance</Link>
+          <Link to="/dashboard/student/electives" className="ml-3 mt-2 inline-flex text-xs font-bold text-blue-700 hover:underline dark:text-blue-300">Choose electives</Link>
         </div>
       </div>
     </StudentLayout>

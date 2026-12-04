@@ -122,7 +122,9 @@ export default {
   markStudentNotificationRead,
   markAllStudentNotificationsRead,
   getStudentReportCards,
-  downloadStudentReportCard
+  downloadStudentReportCard,
+  getStudentElectives,
+  setStudentElectives
 };
 
 export async function getStudentReportCards() {
@@ -132,4 +134,12 @@ export async function getStudentReportCards() {
 export async function downloadStudentReportCard(termId) {
   const response = await apiClient.get(`/api/student/report-cards/${termId}/pdf`, { responseType: 'blob' });
   return response.data;
+}
+
+export async function getStudentElectives() {
+  return unwrap(await apiClient.get('/api/student/electives'));
+}
+
+export async function setStudentElectives(selections) {
+  return unwrap(await apiClient.put('/api/student/electives', { selections }));
 }

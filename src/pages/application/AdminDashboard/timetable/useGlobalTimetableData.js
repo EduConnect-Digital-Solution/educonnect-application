@@ -10,6 +10,7 @@ import { getSchoolClasses } from '../services/classAPIs.js';
 import { getClassArms } from '../services/armAPIs.js';
 import { getSchoolSubjects } from '../services/subjectAPIs.js';
 import * as adminService from '../services/adminService.js';
+import { listElectiveGroups } from '../services/electiveGroupAPIs.js';
 
 /**
  * useGlobalTimetableData
@@ -50,10 +51,11 @@ export function useGlobalTimetableData() {
     useEffect(() => {
         async function loadResources() {
             try {
-                const [classesRes, teachersRes, subjectsRes] = await Promise.all([
+                const [classesRes, teachersRes, subjectsRes, groupsRes] = await Promise.all([
                     getSchoolClasses(),
                     adminService.getDashboardUsers(),
                     getSchoolSubjects(),
+                    listElectiveGroups().catch(() => ({ groups: [] })),
                 ]);
                 if (!mountedRef.current) return;
 
@@ -77,7 +79,14 @@ export function useGlobalTimetableData() {
                 }
 
                 if (subjectsRes?.success) {
-                    setSubjects(subjectsRes.data?.subjects ?? []);
+                    const groupBySubject = new Map();
+                    for (const group of groupsRes?.groups || []) {
+                        for (const option of group.options || []) groupBySubject.set(option.subjectId, group.id);
+                    }
+                    setSubjects((subjectsRes.data?.subjects ?? []).map(subject => ({
+                        ...subject,
+                        groupId: groupBySubject.get(subject.id) || null
+                    })));
                 }
             } catch (err) {
                 console.error('[Timetable] resource load failed:', err);

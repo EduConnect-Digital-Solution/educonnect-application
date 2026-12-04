@@ -101,6 +101,8 @@ const StudentSettingsPageView = lazy(() => import("./pages/application/StudentDa
 const StudentAttendancePageView = lazy(() => import("./pages/application/StudentDashboard/pages/StudentAttendancePage.jsx"));
 const StudentFeesPageView = lazy(() => import("./pages/application/StudentDashboard/pages/StudentFeesPage.jsx"));
 const StudentReportCardsPageView = lazy(() => import("./pages/application/StudentDashboard/pages/StudentReportCardsPage.jsx"));
+const StudentElectivesPageView = lazy(() => import("./pages/application/StudentDashboard/pages/StudentElectivesPage.jsx"));
+const ElectiveGroupsPage = lazy(() => import("./pages/application/AdminDashboard/pages/academics/ElectiveGroupsPage.jsx"));
 const AttendanceDisputesPage = lazy(() => import("./pages/application/AttendanceDisputes/AttendanceDisputesPage.jsx"));
 const MessagesPage = lazy(() => import("./pages/application/Messages/MessagesPage.jsx"));
 const MessageReportsPage = lazy(() => import("./pages/application/Messages/MessageReportsPage.jsx"));
@@ -171,6 +173,7 @@ function AppRoutes() {
                 <Route path="/dashboard/admin/academics/classes"            element={<ProtectedRoute requiredRole="admin"><ClassesPage /></ProtectedRoute>} />
                 <Route path="/dashboard/admin/academics/subjects"           element={<ProtectedRoute requiredRole="admin"><SubjectsPage /></ProtectedRoute>} />
                 <Route path="/dashboard/admin/academics/subject-mapping"    element={<ProtectedRoute requiredRole="admin"><SubjectMappingPage /></ProtectedRoute>} />
+                <Route path="/dashboard/admin/academics/electives"          element={<ProtectedRoute requiredRole="admin"><ElectiveGroupsPage /></ProtectedRoute>} />
                 <Route path="/dashboard/admin/academics/grading"            element={<ProtectedRoute requiredRole="admin"><GradingPage /></ProtectedRoute>} />
                 <Route path="/dashboard/admin/academics/grading/subject-view" element={<ProtectedRoute requiredRole="admin"><SubjectGradingViewPage /></ProtectedRoute>} />
                 <Route path="/dashboard/admin/academics/report-cards"       element={<ProtectedRoute requiredRole="admin"><ReportCardsPage /></ProtectedRoute>} />
@@ -259,6 +262,7 @@ function AppRoutes() {
                 <Route path="/dashboard/student/notices" element={<ProtectedRoute requiredRole="student"><NoticeBoardPage /></ProtectedRoute>} />
                 <Route path="/dashboard/student/fees" element={<ProtectedRoute requiredRole="student"><StudentFeesPageView /></ProtectedRoute>} />
                 <Route path="/dashboard/student/report-cards" element={<ProtectedRoute requiredRole="student"><StudentReportCardsPageView /></ProtectedRoute>} />
+                <Route path="/dashboard/student/electives" element={<ProtectedRoute requiredRole="student"><StudentElectivesPageView /></ProtectedRoute>} />
                 <Route path="/dashboard/student/profile" element={<ProtectedRoute requiredRole="student"><StudentProfilePageView /></ProtectedRoute>} />
                 <Route path="/dashboard/student/settings" element={<ProtectedRoute requiredRole="student"><StudentSettingsPageView /></ProtectedRoute>} />
 

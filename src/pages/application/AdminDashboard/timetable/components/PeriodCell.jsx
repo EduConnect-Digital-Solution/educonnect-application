@@ -52,8 +52,10 @@ export default function PeriodCell({ day, period, entries = [], isDropTarget }) 
     }
   };
 
-  // Cell level logic: if multiple entries are in this cell, the cell itself has an error
-  const hasMultiple = entries.length > 1;
+  // Stacked options from the same elective group are deliberate, not a clash.
+  const groupIds = entries.map(entry => entry.subjectGroupId).filter(Boolean);
+  const sameElectiveGroup = groupIds.length === entries.length && new Set(groupIds).size === 1;
+  const hasMultiple = entries.length > 1 && !sameElectiveGroup;
 
   const bgClass =
     isOver && !state.isPublished ? 'bg-blue-50 ring-2 ring-blue-500 ring-inset'

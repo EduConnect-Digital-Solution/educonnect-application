@@ -48,6 +48,7 @@ export function makeScheduleEntry(state, subject, cell) {
     endTime: cell.endTime,
     subjectId: subject.id,
     subjectName: subject.name,
+    subjectGroupId: subject.groupId || null,
     teacherId: null,
     teacherName: null,
   };
