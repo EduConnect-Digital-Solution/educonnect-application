@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import {
-  LayoutDashboard, BookOpen, ClipboardList, Users, User, Settings, Megaphone, CreditCard, LogOut, Menu, X
+  LayoutDashboard, BookOpen, ClipboardList, Users, User, Settings, Megaphone, CreditCard, MessageCircle, FileText, LogOut, Menu, X
 } from 'lucide-react';
 import { Header } from '../../../dashboardUtilities.jsx';
 import { useAuth } from '../../../../../contexts/AuthContext.jsx';
@@ -15,8 +15,10 @@ const NAV = [
   { name: 'My Academics', icon: BookOpen, link: '/dashboard/student/academics' },
   { name: 'Assignments & Submissions', icon: ClipboardList, link: '/dashboard/student/assignments' },
   { name: "Teacher's Directory", icon: Users, link: '/dashboard/student/teachers' },
+  { name: 'Messages', icon: MessageCircle, link: '/dashboard/messages' },
   { name: 'Notice Board', icon: Megaphone, link: '/dashboard/student/notices' },
   { name: 'Fees', icon: CreditCard, link: '/dashboard/student/fees' },
+  { name: 'Report Cards', icon: FileText, link: '/dashboard/student/report-cards' },
   { name: 'Student Profile', icon: User, link: '/dashboard/student/profile' },
   { name: 'Account Security & Settings', icon: Settings, link: '/dashboard/student/settings' }
 ];

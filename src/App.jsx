@@ -100,7 +100,11 @@ const StudentProfilePageView = lazy(() => import("./pages/application/StudentDas
 const StudentSettingsPageView = lazy(() => import("./pages/application/StudentDashboard/pages/StudentSettingsPage.jsx"));
 const StudentAttendancePageView = lazy(() => import("./pages/application/StudentDashboard/pages/StudentAttendancePage.jsx"));
 const StudentFeesPageView = lazy(() => import("./pages/application/StudentDashboard/pages/StudentFeesPage.jsx"));
+const StudentReportCardsPageView = lazy(() => import("./pages/application/StudentDashboard/pages/StudentReportCardsPage.jsx"));
 const AttendanceDisputesPage = lazy(() => import("./pages/application/AttendanceDisputes/AttendanceDisputesPage.jsx"));
+const MessagesPage = lazy(() => import("./pages/application/Messages/MessagesPage.jsx"));
+const MessageReportsPage = lazy(() => import("./pages/application/Messages/MessageReportsPage.jsx"));
+const MessagingPolicyPage = lazy(() => import("./pages/application/Messages/MessagingPolicyPage.jsx"));
 const NoticeBoardPage = lazy(() => import("./pages/application/NoticeBoard/NoticeBoardPage.jsx"));
 
 
@@ -254,11 +258,15 @@ function AppRoutes() {
                 <Route path="/dashboard/student/attendance" element={<ProtectedRoute requiredRole="student"><StudentAttendancePageView /></ProtectedRoute>} />
                 <Route path="/dashboard/student/notices" element={<ProtectedRoute requiredRole="student"><NoticeBoardPage /></ProtectedRoute>} />
                 <Route path="/dashboard/student/fees" element={<ProtectedRoute requiredRole="student"><StudentFeesPageView /></ProtectedRoute>} />
+                <Route path="/dashboard/student/report-cards" element={<ProtectedRoute requiredRole="student"><StudentReportCardsPageView /></ProtectedRoute>} />
                 <Route path="/dashboard/student/profile" element={<ProtectedRoute requiredRole="student"><StudentProfilePageView /></ProtectedRoute>} />
                 <Route path="/dashboard/student/settings" element={<ProtectedRoute requiredRole="student"><StudentSettingsPageView /></ProtectedRoute>} />
 
                 {/* Shared notice board, for any signed-in school member */}
                 <Route path="/dashboard/notices" element={<ProtectedRoute><NoticeBoardPage /></ProtectedRoute>} />
+                <Route path="/dashboard/messages" element={<ProtectedRoute><MessagesPage /></ProtectedRoute>} />
+                <Route path="/dashboard/admin/communication/message-reports" element={<ProtectedRoute requiredRole="admin"><MessageReportsPage /></ProtectedRoute>} />
+                <Route path="/dashboard/admin/settings/messaging" element={<ProtectedRoute requiredRole="admin"><MessagingPolicyPage /></ProtectedRoute>} />
 
                 {/* Teacher Protected Routes */}
                 <Route path="/dashboard/teacher" element={<ProtectedRoute requiredRole="teacher"><TeacherDashboard /></ProtectedRoute>} />

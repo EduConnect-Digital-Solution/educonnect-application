@@ -120,5 +120,16 @@ export default {
   getAttendanceDisputes,
   getStudentNotifications,
   markStudentNotificationRead,
-  markAllStudentNotificationsRead
+  markAllStudentNotificationsRead,
+  getStudentReportCards,
+  downloadStudentReportCard
 };
+
+export async function getStudentReportCards() {
+  return unwrap(await apiClient.get('/api/student/report-cards'));
+}
+
+export async function downloadStudentReportCard(termId) {
+  const response = await apiClient.get(`/api/student/report-cards/${termId}/pdf`, { responseType: 'blob' });
+  return response.data;
+}
