@@ -93,7 +93,7 @@ const StudentAttendancePage = () => {
                         <span className={`rounded-lg px-2 py-1 text-[10px] font-bold uppercase ${statusStyle[record.status] || 'bg-gray-100 text-gray-500'}`}>{record.status}</span>
                       </td>
                       <td className="px-5 py-3 text-gray-500">
-                        {record.subjectId ? `Subject ${record.subjectId.slice(0, 8)}` : record.sessionType}
+                        {record.subjectName || (record.subjectId ? `Subject ${record.subjectId.slice(0, 8)}` : record.sessionType)}
                         {record.periodNumber ? ` · Period ${record.periodNumber}` : ''}
                       </td>
                       <td className="px-5 py-3">

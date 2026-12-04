@@ -15,6 +15,7 @@ import { sentryVitePlugin } from '@sentry/bundler-plugins/vite';
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, process.cwd(), '');
     const sentryAuthToken = env.SENTRY_AUTH_TOKEN || process.env.SENTRY_AUTH_TOKEN;
+    const proxyTarget = env.VITE_PROXY_TARGET || 'https://educonnect-backend-staging.onrender.com';
 
     return {
     plugins: [
@@ -40,8 +41,7 @@ export default defineConfig(({ mode }) => {
     server: {
         proxy: {
             '/api': {
-                target: 'https://educonnect-backend-staging.onrender.com',
-                // target: 'https://educonnect-backend-t7j1.onrender.com',
+                target: proxyTarget,
                 changeOrigin: true,
                 secure: true,
             },
