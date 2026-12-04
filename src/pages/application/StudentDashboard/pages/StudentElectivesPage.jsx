@@ -17,7 +17,12 @@ const StudentElectivesPage = () => {
       const data = await getStudentElectives();
       const rows = data?.groups || [];
       setGroups(rows);
-      setChoices(Object.fromEntries(rows.map((group) => [group.id, group.selectedSubjectId || ''])));
+      setChoices(Object.fromEntries(rows.map((group) => [
+        group.id,
+        group.selectionMode === 'choose_many'
+          ? (group.selectedSubjectIds || (group.selectedSubjectId ? [group.selectedSubjectId] : []))
+          : (group.selectedSubjectId || '')
+      ])));
     } catch (err) {
       notify.error(err?.response?.data?.message || 'Could not load electives.');
     } finally {
@@ -30,9 +35,13 @@ const StudentElectivesPage = () => {
   const save = async () => {
     setSaving(true);
     try {
-      const selections = groups
-        .filter((group) => choices[group.id])
-        .map((group) => ({ groupId: group.id, subjectId: choices[group.id] }));
+      const selections = groups.flatMap((group) => {
+        const value = choices[group.id];
+        const ids = group.selectionMode === 'choose_many'
+          ? (Array.isArray(value) ? value : [])
+          : (value ? [value] : []);
+        return ids.map((subjectId) => ({ groupId: group.id, subjectId }));
+      });
       await setStudentElectives(selections);
       notify.success('Your elective choices have been saved.');
       await load();
@@ -71,10 +80,24 @@ const StudentElectivesPage = () => {
                   {(group.options || []).map((option) => (
                     <label key={option.subjectId} className={`flex items-center gap-2 rounded-xl border p-3 text-sm ${choices[group.id] === option.subjectId ? 'border-blue-400 bg-blue-50/60 dark:bg-blue-950/20' : 'border-gray-200 dark:border-slate-700'} ${open ? 'cursor-pointer' : 'opacity-70'}`}>
                       <input
-                        type="radio"
+                        type={group.selectionMode === 'choose_many' ? 'checkbox' : 'radio'}
                         name={`group-${group.id}`}
-                        checked={choices[group.id] === option.subjectId}
-                        onChange={() => open && setChoices((current) => ({ ...current, [group.id]: option.subjectId }))}
+                        checked={group.selectionMode === 'choose_many'
+                          ? Array.isArray(choices[group.id]) && choices[group.id].includes(option.subjectId)
+                          : choices[group.id] === option.subjectId}
+                        onChange={() => {
+                          if (!open) return;
+                          setChoices((current) => {
+                            if (group.selectionMode !== 'choose_many') return { ...current, [group.id]: option.subjectId };
+                            const selected = Array.isArray(current[group.id]) ? current[group.id] : [];
+                            return {
+                              ...current,
+                              [group.id]: selected.includes(option.subjectId)
+                                ? selected.filter((id) => id !== option.subjectId)
+                                : [...selected, option.subjectId]
+                            };
+                          });
+                        }}
                         disabled={!open}
                       />
                       <span className="font-semibold text-gray-800 dark:text-slate-100">{option.subjectName}</span>
