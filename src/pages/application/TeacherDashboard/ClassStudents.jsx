@@ -302,11 +302,11 @@ export default function ClassStudents() {
                                                     </td>
                                                     {policy?.caComponents?.map(ca => (
                                                         <td key={ca.id} className="px-5 py-3 text-center font-mono text-xs text-gray-600">
-                                                            {student.scores[ca.id] > 0 ? student.scores[ca.id] : '—'}
+                                                            {student.componentHasScore?.[ca.id] ? student.scores[ca.id] : '—'}
                                                         </td>
                                                     ))}
                                                     <td className="px-5 py-3 text-center font-mono text-xs text-gray-600">
-                                                        {student.scores.exam > 0 ? student.scores.exam : '—'}
+                                                        {student.componentHasScore?.exam ? student.scores.exam : '—'}
                                                     </td>
                                                     <td className="px-5 py-3 text-center font-mono text-sm font-bold text-blue-700 bg-blue-50/30">
                                                         {student.total > 0 ? student.total : '0'}

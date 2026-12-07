@@ -114,6 +114,7 @@ export function buildStudentTotals(students, entries, policy) {
     const nameCounts = countRosterNames(students);
     return (students || []).map((student) => {
         const raw = {};
+        const componentHasScore = {};
         (policy?.caComponents || []).forEach((ca) => { raw[ca.id] = 0; });
         raw.exam = 0;
         let mostRecent = null;
@@ -124,7 +125,11 @@ export function buildStudentTotals(students, entries, policy) {
             if (points === null) return;
 
             const bucket = entry.componentType === 'exam' ? 'exam' : entry.policyComponentId;
-            if (bucket != null) raw[bucket] = (raw[bucket] || 0) + points;
+            if (bucket != null) {
+                raw[bucket] = (raw[bucket] || 0) + points;
+                // Distinguish a real zero from a component the pupil has not been marked on.
+                componentHasScore[bucket] = true;
+            }
 
             if (!mostRecent || new Date(entry.createdAt) > new Date(mostRecent.date)) {
                 mostRecent = {
@@ -140,6 +145,7 @@ export function buildStudentTotals(students, entries, policy) {
         return {
             ...student,
             scores,
+            componentHasScore,
             mostRecentAssessment: mostRecent,
             total: sumPoints(Object.values(raw)),
         };

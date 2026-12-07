@@ -72,6 +72,21 @@ test('buildStudentTotals weights every score before adding it up', () => {
     assert.ok(ada.total <= 100 && tunde.total <= 100);
 });
 
+test('buildStudentTotals keeps a real zero and leaves missing components unmarked', () => {
+    const policy = { caComponents: [{ id: 'ca1', name: 'CA 1', maxScore: 20 }, { id: 'ca2', name: 'CA 2', maxScore: 20 }], examMax: 60 };
+    const students = [{ id: 's1', fullName: 'Ada Obi' }, { id: 's2', fullName: 'Tunde Bello' }];
+    const entries = [
+        { id: 'e1', title: 'Test 1', policyComponentId: 'ca1', componentType: 'ca', maxObtainableScore: 20, contributionPoints: 10, createdAt: '2026-01-10T09:00:00Z',
+            scores: [{ studentId: 's1', scoreObtained: 0 }] },
+    ];
+    const [ada, tunde] = buildStudentTotals(students, entries, policy);
+    assert.equal(ada.scores.ca1, 0);
+    assert.equal(ada.componentHasScore.ca1, true);
+    assert.equal(ada.componentHasScore.ca2, undefined);
+    assert.equal(ada.componentHasScore.exam, undefined);
+    assert.equal(tunde.componentHasScore.ca1, undefined);
+});
+
 test('findTopStudents marks the highest total and every tie', () => {
     assert.deepEqual(findTopStudents([]), []);
     assert.deepEqual(findTopStudents([{ id: 's1', total: 0 }, { id: 's2', total: 0 }]), []);
