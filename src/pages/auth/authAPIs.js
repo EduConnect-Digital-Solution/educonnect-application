@@ -208,8 +208,13 @@ export async function getSubjectsByClass(className) {
 
 export async function getStudentsByClassandSubject(className, subjectName) {
     try {
-        const { data } = await apiClient.get(`/api/teacher/classes/${seg(className)}/subjects/${seg(subjectName)}/students`);
-        return data;
+        // A class can be larger than the server's page size. Fetch every page so a
+        // roster is never silently cut off at the first 50 pupils.
+        return await fetchAllPages(
+            `/api/teacher/classes/${seg(className)}/subjects/${seg(subjectName)}/students`,
+            {},
+            'students'
+        );
     } catch (error) {
         throw error?.response?.data || error;
     }
