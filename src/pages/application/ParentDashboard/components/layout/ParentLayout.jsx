@@ -7,7 +7,7 @@ import {
     Menu,
     X,
     GraduationCap, User, CreditCard,
-    CalendarCheck, Megaphone, MessageCircle,
+    CalendarCheck, Megaphone, MessageCircle, Sparkles,
 } from 'lucide-react';
 import { Header } from '../../../dashboardUtilities.jsx';
 import { useAuth } from '../../../../../contexts/AuthContext.jsx';
@@ -39,6 +39,7 @@ export const Sidebar = () => {
         { name: 'Messages', icon: MessageCircle, link: '/dashboard/messages' },
         { name: 'Notice Board', icon: Megaphone, link: '/dashboard/parent/notices' },
         { name: 'Fees & Payments', icon: CreditCard, link: '/dashboard/parent/fees' },
+        { name: 'AI Lab', icon: Sparkles, link: '/dashboard/parent/ai-lab' },
         { name: 'Profile', icon: User, link: '/dashboard/parent/profile' },
     ];
 

@@ -3,7 +3,7 @@ import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
     CalendarDays,
     LayoutDashboard, LogOut, Menu, X, GraduationCap, User,
-    ClipboardCheck, ClipboardList, BookOpen, BookOpenText, ChevronDown, ChevronLeft, ChevronRight, School, Megaphone, MessageSquareWarning, MessageCircle
+    ClipboardCheck, ClipboardList, BookOpen, BookOpenText, ChevronDown, ChevronLeft, ChevronRight, School, Megaphone, MessageSquareWarning, MessageCircle, Sparkles
 } from 'lucide-react';
 import { Header } from '../../../dashboardUtilities.jsx';
 import { useAuth } from '../../../../../contexts/AuthContext.jsx';
@@ -30,6 +30,7 @@ const NavList = ({ collapsed, onNavigate, hasPolicyPermission }) => {
         { name: 'Notice Board', icon: Megaphone,      link: '/dashboard/teacher/notices' },
         { name: 'Assignments',  icon: ClipboardList,   link: '/dashboard/teacher/assignments' },
         { name: 'Lesson Plans', icon: BookOpenText,    link: '/dashboard/teacher/lesson-plans' },
+        { name: 'AI Lab',       icon: Sparkles,        link: '/dashboard/teacher/ai-lab' },
         { name: 'User Profile', icon: User,            link: '/dashboard/teacher/profile' },
     ];
 

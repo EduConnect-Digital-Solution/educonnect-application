@@ -9,6 +9,7 @@ import {
     Megaphone,
     BarChart3,
     Settings,
+    Sparkles,
 } from 'lucide-react';
 
 /**
@@ -40,6 +41,7 @@ export const ROUTES = {
     grading:         `${BASE}/academics/grading`,
     reportCards:     `${BASE}/academics/report-cards`,
     lessonPlans:     `${BASE}/academics/lesson-plans`,
+    curriculum:      `${BASE}/academics/curriculum`,
     timetables:      `${BASE}/academics/timetables`,
     timetableView:   `${BASE}/academics/timetables/view`,
     timetableBuilder:`${BASE}/academics/timetables/builder`,
@@ -64,6 +66,7 @@ export const ROUTES = {
 
     reports:         `${BASE}/reports`,
     approvals:       `${BASE}/approvals`,
+    aiLab:           `${BASE}/ai`,
 
     settings:        `${BASE}/settings`,
     settingsIdentity:           `${BASE}/settings/identity`,
@@ -110,6 +113,7 @@ export const NAV_GROUPS = [
             { name: 'Grading & Results', link: ROUTES.grading },
             { name: 'Report Cards',      link: ROUTES.reportCards },
             { name: 'Lesson Plans',      link: ROUTES.lessonPlans },
+            { name: 'Curriculum',        link: ROUTES.curriculum },
             { name: 'Timetables',        link: ROUTES.timetables },
         ],
     },
@@ -154,6 +158,11 @@ export const NAV_GROUPS = [
         icon: BarChart3,
         link: ROUTES.reports,
     },
+    {
+        name: 'AI Lab',
+        icon: Sparkles,
+        link: ROUTES.aiLab,
+    },
 ];
 
 export const SETTINGS_NAV = {
@@ -178,6 +187,8 @@ export const PAGE_INDEX = [
     { label: 'Subject mapping',     group: 'Navigation', route: ROUTES.subjectMapping,   keywords: 'subjects classes arms assign apply curriculum grid' },
     { label: 'Grading & Results',   group: 'Navigation', route: ROUTES.grading,          keywords: 'scores grades assessment exams marks schemes submission matrix broadsheet publish results positions average' },
     { label: 'Report Cards',        group: 'Navigation', route: ROUTES.reportCards,      keywords: 'results terminal report template builder comments traits sign off principal publish parents print' },
+    { label: 'Curriculum',          group: 'Navigation', route: ROUTES.curriculum,       keywords: 'taxonomy curriculum topics knowledge nodes prerequisites import alignment' },
+    { label: 'AI Lab',              group: 'Navigation', route: ROUTES.aiLab,            keywords: 'ai lab entitlements usage spend gateway features' },
     { label: 'Timetables',          group: 'Navigation', route: ROUTES.timetables,       keywords: 'timetable library schedule periods' },
     { label: 'Timetable Builder',   group: 'Navigation', route: ROUTES.timetableBuilder, keywords: 'timetable builder schedule editor config' },
     { label: 'Attendance',          group: 'Navigation', route: ROUTES.attendance,       keywords: 'register absent present roll call' },
