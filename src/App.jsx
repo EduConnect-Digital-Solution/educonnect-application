@@ -7,6 +7,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext.jsx';
 import { PWAProvider } from './contexts/PWAContext.jsx';
 import { AcademicProvider } from './contexts/AcademicContext.jsx';
+import { EntitlementsProvider } from './contexts/EntitlementsContext.jsx';
 
 // Components
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
@@ -72,12 +73,15 @@ const StaffProfilePage    = lazy(() => import("./pages/application/AdminDashboar
 const GuardianProfilePage = lazy(() => import("./pages/application/AdminDashboard/pages/people/GuardianProfilePage.jsx"));
 const InvoiceDetailPage   = lazy(() => import("./pages/application/AdminDashboard/pages/fees/InvoiceDetailPage.jsx"));
 const PaymentDetailPage   = lazy(() => import("./pages/application/AdminDashboard/pages/fees/PaymentDetailPage.jsx"));
+const AdminAiLabPage      = lazy(() => import("./pages/application/AdminDashboard/pages/ai/AiLabPage.jsx"));
+const AdminCurriculumPage = lazy(() => import("./pages/application/AdminDashboard/pages/academics/CurriculumTaxonomyPage.jsx"));
 
 // Parent Pages
 const ParentDashboard    = lazy(() => import("./pages/application/ParentDashboard/ParentDashboard.jsx"));
 const ChildSelectionPage = lazy(() => import("./pages/application/ParentDashboard/MyChildren.jsx"));
 const ParentProfilePage  = lazy(() => import("./pages/application/ParentDashboard/ParentProfilePage.jsx"));
 const ParentFeesPage     = lazy(() => import("./pages/application/ParentDashboard/FeesAndPayments.jsx"));
+const ParentAiLabPage    = lazy(() => import("./pages/application/ParentDashboard/AiLabPage.jsx"));
 
 // Teacher Pages
 const TeacherDashboard       = lazy(() => import("./pages/application/TeacherDashboard/TeacherDashboard.jsx"));
@@ -90,6 +94,7 @@ const MyTimetablePage                = lazy(() => import("./pages/application/Te
 const ScoreEntryPage                 = lazy(() => import("./pages/application/TeacherDashboard/ScoreEntryPage.jsx"));
 const TeacherAssessmentPoliciesPage  = lazy(() => import("./pages/application/TeacherDashboard/TeacherAssessmentPoliciesPage.jsx"));
 const TeacherAssignmentsManager = lazy(() => import("./pages/application/TeacherDashboard/AssignmentsManager.jsx"));
+const TeacherAiLabPage           = lazy(() => import("./pages/application/TeacherDashboard/pages/AiLabPage.jsx"));
 
 // Student Pages
 const StudentDashboardPage = lazy(() => import("./pages/application/StudentDashboard/pages/StudentDashboard.jsx"));
@@ -102,6 +107,7 @@ const StudentAttendancePageView = lazy(() => import("./pages/application/Student
 const StudentFeesPageView = lazy(() => import("./pages/application/StudentDashboard/pages/StudentFeesPage.jsx"));
 const StudentReportCardsPageView = lazy(() => import("./pages/application/StudentDashboard/pages/StudentReportCardsPage.jsx"));
 const StudentElectivesPageView = lazy(() => import("./pages/application/StudentDashboard/pages/StudentElectivesPage.jsx"));
+const StudentAiLabPageView = lazy(() => import("./pages/application/StudentDashboard/pages/AiLabPage.jsx"));
 const ElectiveGroupsPage = lazy(() => import("./pages/application/AdminDashboard/pages/academics/ElectiveGroupsPage.jsx"));
 const AttendanceDisputesPage = lazy(() => import("./pages/application/AttendanceDisputes/AttendanceDisputesPage.jsx"));
 const MessagesPage = lazy(() => import("./pages/application/Messages/MessagesPage.jsx"));
@@ -178,6 +184,7 @@ function AppRoutes() {
                 <Route path="/dashboard/admin/academics/grading/subject-view" element={<ProtectedRoute requiredRole="admin"><SubjectGradingViewPage /></ProtectedRoute>} />
                 <Route path="/dashboard/admin/academics/report-cards"       element={<ProtectedRoute requiredRole="admin"><ReportCardsPage /></ProtectedRoute>} />
                 <Route path="/dashboard/admin/academics/lesson-plans"       element={<ProtectedRoute requiredRole="admin"><AdminLessonPlansPage /></ProtectedRoute>} />
+                <Route path="/dashboard/admin/academics/curriculum"         element={<ProtectedRoute requiredRole="admin"><AdminCurriculumPage /></ProtectedRoute>} />
                 <Route path="/dashboard/admin/academics/timetables"         element={<ProtectedRoute requiredRole="admin"><TimetableLibraryPage /></ProtectedRoute>} />
                 <Route path="/dashboard/admin/academics/timetables/view"    element={<ProtectedRoute requiredRole="admin"><TimetableViewPage /></ProtectedRoute>} />
                 <Route path="/dashboard/admin/academics/timetables/builder" element={<ProtectedRoute requiredRole="admin"><TimetablePage /></ProtectedRoute>} />
@@ -207,6 +214,7 @@ function AppRoutes() {
 
                 {/* Approvals */}
                 <Route path="/dashboard/admin/approvals" element={<ProtectedRoute requiredRole="admin"><ApprovalsPage /></ProtectedRoute>} />
+                <Route path="/dashboard/admin/ai" element={<ProtectedRoute requiredRole="admin"><AdminAiLabPage /></ProtectedRoute>} />
 
                 {/* Settings */}
                 <Route path="/dashboard/admin/settings"                          element={<ProtectedRoute requiredRole="admin"><SettingsHubPage /></ProtectedRoute>} />
@@ -252,6 +260,7 @@ function AppRoutes() {
                 <Route path="/dashboard/parent/fees" element={<ProtectedRoute requiredRole="parent"><ParentFeesPage /></ProtectedRoute>} />
                 <Route path="/dashboard/parent/profile" element={<ProtectedRoute requiredRole="parent"><ParentProfilePage /></ProtectedRoute>} />
                 <Route path="/dashboard/parent/notices" element={<ProtectedRoute requiredRole="parent"><NoticeBoardPage /></ProtectedRoute>} />
+                <Route path="/dashboard/parent/ai-lab" element={<ProtectedRoute requiredRole="parent"><ParentAiLabPage /></ProtectedRoute>} />
 
                 {/* Student Protected Routes */}
                 <Route path="/dashboard/student" element={<ProtectedRoute requiredRole="student"><StudentDashboardPage /></ProtectedRoute>} />
@@ -265,6 +274,7 @@ function AppRoutes() {
                 <Route path="/dashboard/student/electives" element={<ProtectedRoute requiredRole="student"><StudentElectivesPageView /></ProtectedRoute>} />
                 <Route path="/dashboard/student/profile" element={<ProtectedRoute requiredRole="student"><StudentProfilePageView /></ProtectedRoute>} />
                 <Route path="/dashboard/student/settings" element={<ProtectedRoute requiredRole="student"><StudentSettingsPageView /></ProtectedRoute>} />
+                <Route path="/dashboard/student/ai-lab" element={<ProtectedRoute requiredRole="student"><StudentAiLabPageView /></ProtectedRoute>} />
 
                 {/* Shared notice board, for any signed-in school member */}
                 <Route path="/dashboard/notices" element={<ProtectedRoute><NoticeBoardPage /></ProtectedRoute>} />
@@ -286,6 +296,7 @@ function AppRoutes() {
                 <Route path="/dashboard/teacher/assessment-policies" element={<ProtectedRoute requiredRole="teacher"><TeacherAssessmentPoliciesPage /></ProtectedRoute>} />
                 <Route path="/dashboard/teacher/assignments" element={<ProtectedRoute requiredRole="teacher"><TeacherAssignmentsManager /></ProtectedRoute>} />
                 <Route path="/dashboard/teacher/notices" element={<ProtectedRoute requiredRole="teacher"><NoticeBoardPage /></ProtectedRoute>} />
+                <Route path="/dashboard/teacher/ai-lab" element={<ProtectedRoute requiredRole="teacher"><TeacherAiLabPage /></ProtectedRoute>} />
 
                 <Route path="*" element={<Navigate to="/" />} />
 
@@ -304,14 +315,16 @@ function AppRoutes() {
 function App() {
     return (
         <AuthProvider>
-            <PWAProvider>
-                <SchoolLocaleGate>
-                    {/* Resets itself when the signed-in account changes; it must not remount the routes below */}
-                    <AcademicProvider>
-                        <AppRoutes />
-                    </AcademicProvider>
-                </SchoolLocaleGate>
-            </PWAProvider>
+            <EntitlementsProvider>
+                <PWAProvider>
+                    <SchoolLocaleGate>
+                        {/* Resets itself when the signed-in account changes; it must not remount the routes below */}
+                        <AcademicProvider>
+                            <AppRoutes />
+                        </AcademicProvider>
+                    </SchoolLocaleGate>
+                </PWAProvider>
+            </EntitlementsProvider>
         </AuthProvider>
     );
 }
