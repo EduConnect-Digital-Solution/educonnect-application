@@ -4,6 +4,8 @@ import AdminLayout from '../../components/layout/AdminLayout.jsx';
 import { CardGridSkeleton, EmptyState, StatusChip, WorkbenchTable, pushToast } from '@/components/patterns';
 import { useEntitlements } from '../../../../../contexts/EntitlementsContext.jsx';
 import AiEntitlementsPanel from '../../../AiLab/AiEntitlementsPanel.jsx';
+import TeacherBrainPanel from '../../../AiLab/TeacherBrainPanel.jsx';
+import BrainInsightsPanel from '../../../AiLab/BrainInsightsPanel.jsx';
 import { getAdminAiStatus, getAdminAiUsage } from '../../services/aiAPIs.js';
 import { FEATURE_LABELS, currentPeriodUtc, formatMicroUsd } from '../../../../../utils/aiFormat.js';
 
@@ -244,6 +246,18 @@ export default function AdminAiLabPage() {
                         error={entitlements.error}
                         onRetry={entitlements.refresh}
                     />
+                </section>
+
+                {/* Student Brain views (CP8) */}
+                <section className="space-y-4">
+                    <div>
+                        <h2 className="text-sm font-bold text-gray-900 dark:text-slate-100">Student Brain</h2>
+                        <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
+                            School-wide assessments, question tagging, marking imports and class/pupil views.
+                        </p>
+                    </div>
+                    <TeacherBrainPanel base="/api/admin/brain" />
+                    <BrainInsightsPanel base="/api/admin/brain" />
                 </section>
             </div>
         </AdminLayout>
